@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olutumininu Odunlami — People & HR Strategy Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #181818;
+    --border: #222222;
+    --accent: #c9a84c;
+    --accent2: #e8d5a0;
+    --text: #e8e2d9;
+    --text-muted: #7a7570;
+    --text-dim: #4a4540;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s ease, width 0.3s, height 0.3s;
+    transform: translate(-50%, -50%);
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero-name {
+    font-size: clamp(2.6rem, 4.2vw, 4.8rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+
+
+  .hero-role-sub {
+    margin-top: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.65s;
+  }
+
+  .hero-title {
+    margin-top: 2rem;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .hero-stats {
+    margin-top: 3.5rem;
+    display: flex;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+
+  .stat-num {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  .hero-cta {
+    margin-top: 3.5rem;
+    display: flex;
+    gap: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.1s;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    background: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover {
+    background: var(--accent2);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 100vh;
+  }
+
+  .hero-photo-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards 0.6s;
+  }
+
+  .hero-photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--bg) 0%, rgba(10,10,10,0.2) 40%, transparent 100%);
+    z-index: 1;
+  }
+
+  .hero-photo-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 100%);
+    z-index: 1;
+  }
+
+  .hero-vertical-text {
+    position: absolute;
+    right: 2rem;
+    writing-mode: vertical-rl;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Divider line */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 4rem;
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 2; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+  .section-title {
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ABOUT */
+  #about {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 8rem;
+    align-items: start;
+  }
+
+  .about-left { position: sticky; top: 6rem; }
+
+  .about-bio {
+    font-size: 1.35rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--text);
+  }
+  .about-bio strong {
+    color: var(--accent2);
+    font-weight: 400;
+  }
+
+  .linkedin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+    padding-bottom: 0.3rem;
+    transition: all 0.3s;
+  }
+  .linkedin-link:hover {
+    color: var(--accent2);
+    border-bottom-color: var(--accent2);
+    gap: 0.9rem;
+  }
+
+  .competencies {
+    margin-top: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .comp-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .comp-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* EMPLOYER CARDS */
+  .employers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .employer-card {
+    background: var(--bg);
+    padding: 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: background 0.3s;
+  }
+  .employer-card:hover { background: var(--surface2); }
+
+  .employer-logo {
+    width: 52px; height: 52px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    color: var(--bg);
+  }
+
+  .yellowcard { background: #f5a623; }
+  .andela     { background: #00c2a8; }
+  .kpmg       { background: #0d2a5e; color: #fff; }
+  .rbs        { background: #6f2c91; color: #fff; }
+  .lloyds     { background: #024731; color: #fff; }
+  .zenith     { background: #c8102e; color: #fff; }
+  .ogun       { background: #2e7d32; color: #fff; }
+
+  .employer-info { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .employer-name {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .employer-role {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .employer-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-top: 0.2rem;
+  }
+
+  /* PHOTO MOSAIC */
+  .photo-mosaic {
+    padding: 4rem 4rem 3rem;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  .mosaic-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .mosaic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 280px;
+    gap: 3px;
+  }
+
+  .mosaic-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface2);
+  }
+
+  .mosaic-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease, filter 0.4s ease;
+    filter: grayscale(30%) brightness(0.75);
+  }
+
+  .mosaic-item:hover img {
+    transform: scale(1.05);
+    filter: grayscale(0%) brightness(0.9);
+  }
+
+  .mosaic-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem 1.4rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .mosaic-item:hover .mosaic-overlay {
+    opacity: 1;
+  }
+
+  .mosaic-overlay span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+  }
+
+  /* LOGOS STRIP */
+  .logos-strip {
+    padding: 4rem 4rem 3rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .logos-label, .pillars-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .logos-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .logo-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    color: #fff;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .logo-pill:hover { transform: translateY(-2px); opacity: 0.85; }
+  .logo-pill.yellowcard { background: #f5a623; color: #1a0a00; }
+  .logo-pill.andela     { background: #00c2a8; color: #001a17; }
+  .logo-pill.kpmg       { background: #0d2a5e; }
+  .logo-pill.rbs        { background: #6f2c91; }
+  .logo-pill.lloyds     { background: #024731; }
+  .logo-pill.zenith     { background: #c8102e; }
+  .logo-pill.ogun       { background: #2e7d32; }
+
+  /* PILLARS */
+  .pillars-wrap {
+    padding: 3rem 4rem 5rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .pillar-card {
+    background: var(--bg);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.5s ease;
+  }
+  .pillar-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .pillar-card:hover { background: var(--surface2); }
+
+  .pillar-icon {
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .pillar-name {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .pillar-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* PROJECTS GRID */
+  #projects {
+    padding: 8rem 4rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .project-card {
+    background: var(--bg);
+    padding: 3rem 2.5rem;
+    transition: background 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+  .project-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .project-card:hover {
+    background: var(--surface2);
+  }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .project-metric {
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-title {
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .project-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* BLOG */
+  #blog {
+    padding: 8rem 4rem;
+    background: var(--surface);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .blog-card {
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    transition: border-color 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+  .blog-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .blog-card:hover {
+    border-color: var(--accent);
+  }
+  .blog-card.featured {
+    background: var(--surface2);
+  }
+
+  .blog-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .blog-title {
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+
+  .blog-excerpt {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .blog-date {
+    margin-top: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+  }
+
+  /* CONTACT */
+  #contact {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8rem;
+    align-items: center;
+  }
+
+  .contact-heading {
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  .contact-heading em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+
+  .contact-sub {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-item:last-child { border: none; }
+
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .contact-value {
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .contact-value a {
+    color: var(--accent2);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-value a:hover { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+  }
+
+  .footer-social-link {
+    color: var(--text-dim);
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+  }
+  .footer-social-link:hover { color: var(--accent); }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+  }
+
+  .footer-certs {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .cert-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.5rem 2rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    .hero-right { display: none; }
+    #about { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    .about-left { position: static; }
+    .mosaic-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .mosaic-item { height: 220px; }
+    .photo-mosaic { padding: 3rem 2rem; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .logos-strip, .pillars-wrap { padding: 3rem 2rem; }
+    #experience, #projects, #blog, #contact { padding: 5rem 2rem; }
+    .employers-grid { grid-template-columns: 1fr; }
+    
+    .pub-grid { grid-template-columns: 1fr; margin: 0 2rem 3rem; }
+    .blog-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+  /* PUBLICATIONS */
+  #publications { background: var(--bg); }
+
+  .pub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 0 4rem 5rem;
+  }
+
+  .pub-card {
+    background: var(--bg);
+    padding: 2.8rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: background 0.3s;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.5s ease;
+  }
+  .pub-card.visible { opacity: 1; transform: translateY(0); }
+  .pub-card:hover { background: var(--surface2); }
+
+  .pub-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .pub-title {
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .pub-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+  }
+
+  .pub-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-top: 0.4rem;
+  }
+
+  /* SOCIAL HANDLES */
+  .social-handles {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .social-handle {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-decoration: none;
+    padding: 1rem 1.4rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    max-width: 320px;
+  }
+  .social-handle:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+  }
+
+  .social-icon {
+    width: 36px; height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .social-info { display: flex; flex-direction: column; gap: 0.2rem; }
+
+  .social-platform {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .social-username {
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">T. Odunlami</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Roles</a></li>
+    <li><a href="#blog">Insights</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">B.Sc &nbsp;·&nbsp; M.A &nbsp;·&nbsp; MBA &nbsp;·&nbsp; PhD Researcher</p>
+    <h1 class="hero-name">Olutumininu Odunlami</h1>
+    <p class="hero-role-sub">Global HR &amp; People Strategy Leader</p>
+    <p class="hero-title">17+ years transforming organisations through strategic HR, workforce analytics, and high-performance culture across fintech, banking, and professional services.</p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">17+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">$95M</div>
+        <div class="stat-label">Fundraise Supported</div>
+      </div>
+      <div>
+        <div class="stat-num">10</div>
+        <div class="stat-label">Countries</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn-ghost">View Experience</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <img src="data:image/png;base64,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" alt="Olutumininu Odunlami" />
+    </div>
+    <div class="hero-vertical-text">People · Strategy · Impact</div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+
+  <div>
+    <p class="about-bio">
+      A <strong>Global HR & People Strategy Leader</strong> with over 17 years of progressive experience spanning fintech, professional services, and international banking. I partner with executive leadership to design and deliver people strategies that drive organisational performance, enable sustainable growth, and build cultures where talent thrives.
+      <br><br>
+      My expertise spans the full HR value chain — from workforce planning and talent acquisition to organisational design, change management, and people analytics — across multi-country environments in Africa, the UK, and beyond.
+    </p>
+
+    <a href="https://www.linkedin.com/in/tumininu-odunlami" target="_blank" class="linkedin-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      Connect on LinkedIn
+    </a>
+
+    <div class="competencies">
+      <span class="comp-tag">HR Strategy</span>
+      <span class="comp-tag">Org Design</span>
+      <span class="comp-tag">Workforce Analytics</span>
+      <span class="comp-tag">Change Management</span>
+      <span class="comp-tag">Talent Acquisition</span>
+      <span class="comp-tag">Performance Management</span>
+      <span class="comp-tag">DEI</span>
+      <span class="comp-tag">Succession Planning</span>
+      <span class="comp-tag">Leadership Development</span>
+      <span class="comp-tag">Multi-Country HR Ops</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div style="padding: 4rem 4rem 6rem;">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="employers-grid">
+
+      <div class="employer-card">
+        <div class="employer-logo yellowcard">YC</div>
+        <div class="employer-info">
+          <div class="employer-name">YellowCard Financial</div>
+          <div class="employer-role">Global HR Business Partner &amp; Head of People</div>
+        </div>
+      </div>
+
+      <div class="employer-card">
+        <div class="employer-logo andela">AN</div>
+        <div class="employer-info">
+          <div class="employer-name">Andela</div>
+          <div class="employer-role">Senior People Business Partner, West &amp; East Africa</div>
+        </div>
+      </div>
+
+      <div class="employer-card">
+        <div class="employer-logo kpmg">KP</div>
+        <div class="employer-info">
+          <div class="employer-name">KPMG Nigeria</div>
+          <div class="employer-role">Senior People Business Partner</div>
+        </div>
+      </div>
+
+      <div class="employer-card">
+        <div class="employer-logo rbs">RB</div>
+        <div class="employer-info">
+          <div class="employer-name">Royal Bank of Scotland</div>
+          <div class="employer-role">HR Subject Matter Expert</div>
+        </div>
+      </div>
+
+      <div class="employer-card">
+        <div class="employer-logo lloyds">LB</div>
+        <div class="employer-info">
+          <div class="employer-name">Lloyds Bank</div>
+          <div class="employer-role">Senior Business Analyst</div>
+        </div>
+      </div>
+
+      <div class="employer-card">
+        <div class="employer-logo zenith">ZB</div>
+        <div class="employer-info">
+          <div class="employer-name">Zenith Bank</div>
+          <div class="employer-role">Graduate Executive</div>
+        </div>
+      </div>
+
+      <div class="employer-card">
+        <div class="employer-logo ogun">OG</div>
+        <div class="employer-info">
+          <div class="employer-name">Ogun State Government</div>
+          <div class="employer-role">HR Consultant</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- BLOG / INSIGHTS -->
+<section id="blog">
+  <div style="padding: 0 4rem;">
+    <div class="section-header" style="padding-top: 4rem;">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Insights</h2>
+      <div class="section-line"></div>
+    </div>
+    <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 3rem; line-height: 1.7; max-width: 500px;">Perspectives on people strategy, African tech talent, and the future of work. Coming soon.</p>
+  </div>
+
+  <div class="blog-grid" style="padding: 0 4rem 4rem;">
+    <div class="blog-card featured">
+      <div class="blog-tag">Featured · People Strategy</div>
+      <div class="blog-title">Why HR Must Sit at the Funding Table: Lessons from Scaling Fintech</div>
+      <div class="blog-excerpt">The story of how building the right team directly enabled a $95M raise — and what every startup founder should know about HR's role in growth-stage funding.</div>
+      <div class="blog-date">Coming Soon</div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-tag">Workforce Analytics</div>
+      <div class="blog-title">Data-Driven People Decisions in African Markets</div>
+      <div class="blog-excerpt">How embedding analytics into leadership frameworks transformed decision-making at scale across West and East Africa.</div>
+      <div class="blog-date">Coming Soon</div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-tag">DEI</div>
+      <div class="blog-title">Building Inclusive Teams That Actually Perform</div>
+      <div class="blog-excerpt">Moving beyond diversity targets to create cultures where every hire is set up to succeed and thrive.</div>
+      <div class="blog-date">Coming Soon</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div style="padding: 4rem 4rem 0;">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Publications</h2>
+      <div class="section-line"></div>
+    </div>
+    <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 3rem; line-height: 1.7; max-width: 560px;">Academic research, thought leadership, and written contributions to the field of strategic HR and people management.</p>
+  </div>
+  <div class="pub-grid">
+    <div class="pub-card">
+      <div class="pub-type">PhD Research</div>
+      <div class="pub-title">Strategic HR Management and Organisational Performance in High-Growth Environments</div>
+      <div class="pub-meta">Babcock University · In Progress</div>
+      <div class="pub-desc">Doctoral research exploring the relationship between strategic people management frameworks and sustained organisational performance across emerging market contexts.</div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-type">MBA Thesis</div>
+      <div class="pub-title">Workforce Analytics as a Driver of Executive Decision-Making</div>
+      <div class="pub-meta">Babcock University</div>
+      <div class="pub-desc">An investigation into how data-driven HR practices reshape leadership decision frameworks in fast-scaling organisations across sub-Saharan Africa.</div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-type">MA Dissertation</div>
+      <div class="pub-title">Cross-Border Talent Mobility and Employment Relations in Multinational Firms</div>
+      <div class="pub-meta">Middlesex University, London</div>
+      <div class="pub-desc">Research examining the complexities of international HR management, cross-border mobility, and employment relations within global financial institutions.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-line"></div>
+    </div>
+    <h3 class="contact-heading">Let's build something <em>extraordinary</em> together.</h3>
+    <p class="contact-sub">Whether you're scaling a startup, navigating transformation, or building a world-class people function — I'd love to connect.</p>
+
+    <!-- SOCIAL HANDLES -->
+    <div class="social-handles">
+      <a href="https://www.linkedin.com/in/tumininu-odunlami" target="_blank" class="social-handle">
+        <div class="social-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </div>
+        <div class="social-info">
+          <div class="social-platform">LinkedIn</div>
+          <div class="social-username">tumininu-odunlami</div>
+        </div>
+      </a>
+      <a href="https://www.instagram.com" target="_blank" class="social-handle">
+        <div class="social-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </div>
+        <div class="social-info">
+          <div class="social-platform">Instagram</div>
+          <div class="social-username">@tumininu_odunlami</div>
+        </div>
+      </a>
+      <a href="https://www.facebook.com" target="_blank" class="social-handle">
+        <div class="social-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </div>
+        <div class="social-info">
+          <div class="social-platform">Facebook</div>
+          <div class="social-username">Tumininu Odunlami</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-items">
+    <div class="contact-item">
+      <span class="contact-label">Email</span>
+      <span class="contact-value"><a href="/cdn-cgi/l/email-protection#58373c2d36343935312c2d3531183f35393134763b3735"><span class="__cf_email__" data-cfemail="741b10011a1815191d0001191d341319151d185a171b19">[email&#160;protected]</span></a></span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Phone</span>
+      <span class="contact-value">+234 806 469 9728</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">LinkedIn</span>
+      <span class="contact-value"><a href="https://www.linkedin.com/in/tumininu-odunlami" target="_blank">linkedin.com/in/tumininu-odunlami</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Location</span>
+      <span class="contact-value">Lagos, Nigeria · Available Globally</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 Olutumininu Odunlami. All rights reserved.</div>
+  <div class="footer-social">
+    <a href="https://www.linkedin.com/in/tumininu-odunlami" target="_blank" class="footer-social-link" title="LinkedIn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="https://www.instagram.com" target="_blank" class="footer-social-link" title="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+    </a>
+    <a href="https://www.facebook.com" target="_blank" class="footer-social-link" title="Facebook">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+  </div>
+  <div class="footer-certs">
+    <span class="cert-badge">SHRM-CP</span>
+    <span class="cert-badge">CIPD Member</span>
+    <span class="cert-badge">CIPM Member</span>
+    <span class="cert-badge">PhD Strategic Mgmt</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item, .project-card, .blog-card, .pillar-card, .pub-card').forEach(el => observer.observe(el));
+
+  
